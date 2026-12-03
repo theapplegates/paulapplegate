@@ -9,6 +9,10 @@ tags: ["astro", "getting-started", "performance"]
 author: "Eugene Musebe"
 ---
 
+<cloudinary-picture src="images/blog/nikita-tikhomirov-v_x5fkB100M-unsplash" cloud-name="paulapplegate-com" alt="Mount Fuji" width="4866" height="3244" sizes="(max-width: 720px) calc(100vw - 3rem), 672px"></cloudinary-picture>
+
+
+
 <cloudinary-picture src="images/blog/sergio-morais-l6eHshWNr1A-unsplash" cloud-name="paulapplegate-com" alt="Vacation" width="4928" height="7404" sizes="(max-width: 720px) calc(100vw - 3rem), 672px"></cloudinary-picture>
 
 <cloudinary-picture src="images/blog/volodymyr-lymariev-N7yu3wLuuPQ-unsplash" cloud-name="paulapplegate-com" alt="A wooden vase" width="3600" height="5400" sizes="(max-width: 720px) calc(100vw - 3rem), 672px"></cloudinary-picture>

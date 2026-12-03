@@ -1,0 +1,6 @@
+[build]
+  command = "pnpm run build"
+  publish = "dist"
+
+[build.environment]
+  npm_flags = "--version" # dummy to prevent npm install

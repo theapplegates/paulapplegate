@@ -562,5 +562,42 @@
         1920
       ]
     }
+  },
+  "paulapplegate-com/images/blog/nikita-tikhomirov-v_x5fkB100M-unsplash": {
+    "publicId": "images/blog/nikita-tikhomirov-v_x5fkB100M-unsplash",
+    "cloudName": "paulapplegate-com",
+    "width": 4866,
+    "height": 3244,
+    "version": 1796258350,
+    "sizes": "(max-width: 720px) calc(100vw - 3rem), 672px",
+    "widths": {
+      "jxl": [
+        50,
+        740,
+        1185,
+        1408,
+        1707,
+        1910,
+        1920
+      ],
+      "avif": [
+        50,
+        911,
+        1427,
+        1915,
+        1920
+      ],
+      "webp": [
+        50,
+        722,
+        1018,
+        1298,
+        1414,
+        1619,
+        1798,
+        1916,
+        1920
+      ]
+    }
   }
 }
