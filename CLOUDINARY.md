@@ -84,6 +84,8 @@ Reusing an existing public ID does not overwrite the remote image by default. Us
 
 Without saved breakpoint data, an image still works when you provide dimensions. It uses standard candidate widths: 320, 480, 640, 800, 960, 1280, 1600, 1920. These are fallback widths, not claimed Cloudinary analysis. You can override them with `widths`.
 
+At render time, saved per-format widths are merged with that standard ladder and capped at the source width. Cloudinary's byte-size analysis can return very few candidates for a format (for example AVIF returning only 50, 1511 and 1920), which would force a small card to download a much larger file. The merge keeps a candidate near every rendered size without re-uploading the image.
+
 ## Using the Astro component
 
 Existing `CloudinaryImage` usage remains supported:
@@ -108,7 +110,7 @@ The default prose `sizes` hint describes this template's 720px column including 
 
 ## Sample photos and social previews
 
-The homepage's `cld-sample-*` images explicitly use `cloudName="demo"`. The bundled posts set `coverCloudName: "demo"`. Your own images use `paulapplegate-com` by default. When replacing a sample cover, use the printed `coverCloudName` as well as the new public ID.
+The homepage's `cld-sample-*` images explicitly use `cloudName="demo"`. The bundled sample posts set `coverCloudName: "demo"`; the Game Show post uses `paulapplegate-com`. Your own images use `paulapplegate-com` by default. When replacing a sample cover, use the printed `coverCloudName` as well as the new public ID.
 
 Social metadata (`og:image` and `twitter:image`) uses one explicit JPEG URL for crawlers. This is separate from displayed blog images and is not an extra fallback in their `<picture>` elements.
 

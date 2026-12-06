@@ -27,7 +27,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin)
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Preconnect to Cloudinary CDN to eliminate connection setup latency for LCP -->
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
     <link rel="dns-prefetch" href="https://res.cloudinary.com" />
 
     <slot name="head" />

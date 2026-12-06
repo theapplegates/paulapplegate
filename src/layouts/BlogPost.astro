@@ -41,10 +41,12 @@ const ogImage = getOgImageUrl(coverImage, { cloudName: coverCloudName });
           gravity="auto"
           blur={2000}
           sizes="100vw"
+          widths={[320, 480, 640, 800, 960, 1280]}
           alt=""
           width={1440}
           height={760}
           loading="eager"
+          fetchpriority="low"
         />
         <div class="bg-overlay"></div>
       </div>

@@ -39,21 +39,46 @@ test('IDs are URL-encoded and invalid responsive widths are rejected', () => {
   assert.throws(() => getImageUrl('https://example.org/photo.jpg'), /public ID/);
 });
 
-test('saved format-specific widths, dimensions, sizes and version are consumed without credentials', () => {
+test('saved widths, dimensions, sizes and version are consumed and merged with layout candidates', () => {
   manifest['test-cloud/blog/test'] = assetFromResponse(sample, 'test-cloud', '75vw');
   try {
     const picture = getPictureData('blog/test', { cloudName: 'test-cloud' });
     assert.equal(picture.img.width, 1200);
     assert.equal(picture.img.height, 800);
     assert.equal(picture.img.sizes, '75vw');
-    assert.match(picture.sources[0].srcset, / 200w, .* 700w$/);
-    assert.match(picture.sources[1].srcset, / 300w, .* 800w$/);
-    assert.match(picture.sources[2].srcset, / 320w, .* 960w$/);
+    assert.match(picture.sources[0].srcset, / 200w, /);
+    assert.match(picture.sources[0].srcset, / 700w, /);
+    assert.match(picture.sources[0].srcset, / 1200w$/);
+    assert.match(picture.sources[1].srcset, / 300w, /);
+    assert.match(picture.sources[1].srcset, / 800w, /);
+    assert.match(picture.sources[1].srcset, / 1200w$/);
+    assert.match(picture.sources[2].srcset, / 320w, /);
+    assert.match(picture.sources[2].srcset, / 960w, /);
+    assert.match(picture.sources[2].srcset, / 1200w$/);
+    assert.doesNotMatch(picture.sources[0].srcset, / (1280|1600|1920)w/);
     assert.match(picture.img.src, /\/v12345\/blog\/test$/);
     assert.throws(() => getPictureData('blog/test', { cloudName: 'other-cloud' }), /width must/);
     const override = getPictureData('blog/test', { cloudName: 'test-cloud', widths: [400, 800] });
     assert.match(override.sources[0].srcset, / 400w, .* 800w$/);
   } finally { delete manifest['test-cloud/blog/test']; }
+});
+
+test('tiny analysis widths are dropped and sparse formats receive layout candidates', () => {
+  manifest['test-cloud/blog/sparse'] = {
+    ...assetFromResponse(sample, 'test-cloud', '75vw'),
+    width: 3840,
+    height: 2489,
+    widths: { jxl: [50, 1511, 1920], avif: [50, 1607, 1920], webp: [50, 935, 1920] },
+  };
+  try {
+    const picture = getPictureData('blog/sparse', { cloudName: 'test-cloud' });
+    for (const source of picture.sources) {
+      assert.doesNotMatch(source.srcset, / 50w/);
+      assert.match(source.srcset, / 320w, /);
+      assert.match(source.srcset, / 800w, /);
+      assert.match(source.srcset, / 1920w$/);
+    }
+  } finally { delete manifest['test-cloud/blog/sparse']; }
 });
 
 test('Markdown custom tag escapes text, accepts cloud override and leaves code/plain images alone', () => {
@@ -89,7 +114,7 @@ test('Cloudinary analysis requests every explicit format and refuses incomplete 
   assert.deepEqual(requests.map(r => r.transformation), ['f_jxl,q_auto', 'f_avif,q_auto', 'f_webp,q_auto']);
   assert.ok(requests.every(r => r.create_derived && r.max_width === 1920));
   assert.throws(() => breakpointRequests({ minWidth: 2000, maxWidth: 1000 }), /min-width/);
-  assert.throws(() => assetFromResponse({ ...sample, responsive_breakpoints: sample.responsive_breakpoints.slice(1) }, 'test', '100vw'), /no WEBP breakpoints/);
+  assert.throws(() => assetFromResponse({ ...sample, responsive_breakpoints: sample.responsive_breakpoints.slice(0, 2) }, 'test', '100vw'), /no WEBP breakpoints/);
 });
 
 test('existing-image analysis signs a form without transmitting the API secret', async () => {

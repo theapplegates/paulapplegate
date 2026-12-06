@@ -2,7 +2,7 @@
 title: "Responsive JXL, AVIF, and WebP Images with Cloudinary"
 description: "Serve JPEG XL first, with AVIF and WebP fallbacks, using a reusable Astro picture component."
 publishDate: 2024-12-15
-coverCloudName: "paulapplegate-com"
+coverCloudName: "demo"
 coverImage: "cld-sample-2"
 coverAlt: "Scenic landscape demonstrating responsive image formats"
 tags: ["cloudinary", "performance", "astro"]

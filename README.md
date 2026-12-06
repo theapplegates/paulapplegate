@@ -9,9 +9,9 @@ npm install
 npm run dev
 ```
 
-Node 22.12 or newer is required. The included sample photos explicitly use Cloudinary's public `demo` account, so they work without upload credentials. Your own photos default to `paulapplegate-com`, configurable using `PUBLIC_CLOUDINARY_CLOUD_NAME`.
+Node 22.12 or newer is required. The homepage mosaics and the bundled sample post covers use Cloudinary's public `demo` account, so they work without upload credentials. Your own photos default to `paulapplegate-com`, configurable using `PUBLIC_CLOUDINARY_CLOUD_NAME`.
 
-Features include responsive homepage mosaics, article cards, blurred post heroes, transformation examples, and import-free images inside Markdown posts. Cloudinary chooses the saved breakpoints independently for each output format. No local image conversion or client-side resizing script is needed.
+Features include responsive homepage mosaics, article cards, blurred post heroes, transformation examples, and import-free images inside Markdown posts. Cloudinary chooses saved breakpoints independently for each output format; at render time those widths are merged with a standard ladder so every layout size has a nearby candidate. No local image conversion or client-side resizing script is needed.
 
 ```bash
 npm run cloudinary:breakpoints -- "src/images/blog/photo.jpg" --alt="Describe your photo"

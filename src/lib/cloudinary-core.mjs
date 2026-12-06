@@ -3,13 +3,36 @@ import manifest from '../data/cloudinary-images.json' with { type: 'json' };
 export const DEFAULT_CLOUD = 'paulapplegate-com';
 export const FORMATS = ['jxl', 'avif', 'webp'];
 export const DEFAULT_WIDTHS = [320, 480, 640, 800, 960, 1280, 1600, 1920];
+export const MAX_WIDTH = 1920;
 export const PROSE_SIZES = '(max-width: 720px) calc(100vw - 3rem), 672px';
+const MIN_RENDER_WIDTH = 100;
 
 export function normalizeWidths(widths) {
   if (!Array.isArray(widths) || !widths.length || widths.some(w => !Number.isInteger(w) || w < 1)) {
     throw new Error('Image widths must be a nonempty list of positive integers.');
   }
   return [...new Set(widths)].sort((a, b) => a - b);
+}
+
+/**
+ * Cloudinary's responsive analysis is byte-size driven, so a format can return
+ * very few widths (for example AVIF returning only 50, 1511 and 1920). Merge
+ * the analysis with a layout-oriented ladder so every rendered size has a
+ * nearby candidate, and cap the result at the source width to avoid upscaling.
+ */
+export function mergeWidths(widths, maxWidth) {
+  const limit = Math.min(Math.max(1, maxWidth), MAX_WIDTH);
+  const floor = Math.min(MIN_RENDER_WIDTH, limit);
+  const ladder = DEFAULT_WIDTHS.filter(w => w >= floor && w < limit);
+  const required = [...new Set([...ladder, limit])].sort((a, b) => a - b);
+  const merged = [...required];
+  // Keep analysis widths that land in a useful gap, but avoid near-duplicates.
+  for (const width of widths) {
+    if (!Number.isInteger(width) || width < floor || width > limit) continue;
+    const nearest = merged.reduce((best, w) => Math.min(best, Math.abs(width - w) / Math.max(width, w)), Infinity);
+    if (nearest >= 0.06) merged.push(width);
+  }
+  return merged.sort((a, b) => a - b);
 }
 
 function positiveDimension(value, name) {
@@ -68,8 +91,13 @@ export function getPictureData(publicId, options = {}) {
   const height = positiveDimension(options.height ?? asset?.height, 'height');
   const sizes = options.sizes || asset?.sizes || PROSE_SIZES;
   const transforms = { ...options, width, height, crop: options.crop ?? 'fill', gravity: options.gravity ?? 'auto' };
+  const sourceLimit = Math.min(asset?.width ?? MAX_WIDTH, MAX_WIDTH);
+  const widthsFor = format => {
+    if (options.widths) return normalizeWidths(options.widths);
+    return mergeWidths(asset?.widths?.[format] ?? [], sourceLimit);
+  };
   const sources = FORMATS.map(format => {
-    const widths = normalizeWidths(options.widths ?? asset?.widths?.[format] ?? DEFAULT_WIDTHS);
+    const widths = widthsFor(format);
     return { type: `image/${format}`, srcset: getSrcSet(publicId, widths, { ...transforms, format }), sizes };
   });
   return {

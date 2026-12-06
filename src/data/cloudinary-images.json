@@ -599,5 +599,45 @@
         1920
       ]
     }
+  },
+  "paulapplegate-com/breakpoints/axtjtfoohsd2l7h7toom": {
+    "publicId": "breakpoints/axtjtfoohsd2l7h7toom",
+    "cloudName": "paulapplegate-com",
+    "width": 3733,
+    "height": 5597,
+    "version": 1790047319,
+    "sizes": "(max-width: 720px) calc(100vw - 3rem), 672px",
+    "widths": {
+      "jxl": [
+        480,
+        1255,
+        2161,
+        2368,
+        2934,
+        3417,
+        3608,
+        3733
+      ],
+      "avif": [
+        480,
+        1255,
+        2161,
+        2368,
+        2934,
+        3417,
+        3608,
+        3733
+      ],
+      "webp": [
+        480,
+        1255,
+        2161,
+        2368,
+        2934,
+        3417,
+        3608,
+        3733
+      ]
+    }
   }
 }
