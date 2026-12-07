@@ -1,0 +1,72 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Experiment 002: The shape of a shadow — Paul Applegate" description="Move the Sun and watch the shadow of a one-meter stick change length in this pocket observatory experiment.">
+  <section class="observatory" aria-labelledby="experiment-title">
+    <div class="inner">
+      <div class="heading"><span>THE POCKET OBSERVATORY</span><span>EXPERIMENT 002 / SUN & SHADOW</span></div>
+      <div class="experiment">
+        <div class="explanation">
+          <h1 id="experiment-title">A shadow is<br/>a <em>measuring tool.</em></h1>
+          <p>Set a one-meter stick upright. Move the Sun higher in the sky and watch the shadow shrink.</p>
+          <label for="sun-angle">Sun’s angle above the horizon <strong id="angle-value">45°</strong></label>
+          <input id="sun-angle" type="range" min="15" max="75" value="45" step="1" aria-describedby="angle-hint" />
+          <div class="range-ends" aria-hidden="true"><span>15° · low</span><span>75° · high</span></div>
+          <p id="angle-hint" class="hint">Drag the slider or use the arrow keys.</p>
+          <p class="reading" aria-live="polite" aria-atomic="true"><strong id="shadow-length">1.00 m</strong><span>shadow length</span></p>
+          <p class="formula">Shadow length = stick height ÷ tan(Sun angle).</p>
+        </div>
+        <div class="instrument">
+          <div class="instrument-top"><span>SIDE VIEW / NOT A CLOCK</span><span aria-hidden="true">+</span></div>
+          <svg class="diagram" viewBox="0 0 480 280" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">A stick and its shadow</title>
+            <desc id="diagram-desc">The shadow extends left from the base of a one-meter stick. The slider changes the Sun’s angle and the shadow length.</desc>
+            <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#bed0af" stroke-opacity=".09"/></pattern></defs>
+            <rect width="480" height="280" fill="url(#grid)" />
+            <path d="M25 211H455" stroke="#8fa687" stroke-width="1" />
+            <path id="sun-ray" d="M304 210 390 100" fill="none" stroke="#edb17b" stroke-width="2" stroke-dasharray="5 6" />
+            <path id="shadow" d="M304 212H390" stroke="#b6c9a5" stroke-width="9" stroke-linecap="round" />
+            <path d="M390 210V100" stroke="#f2f1e4" stroke-width="7" stroke-linecap="round" />
+            <circle cx="390" cy="100" r="5" fill="#edb17b" />
+            <text x="390" y="88" text-anchor="middle" fill="#d5decf" font-size="11">1 m STICK</text>
+            <text id="shadow-label" x="347" y="238" text-anchor="middle" fill="#d5decf" font-size="11">1.00 m SHADOW</text>
+            <text x="32" y="262" fill="#aebfac" font-size="10" letter-spacing="1">GROUND</text>
+          </svg>
+          <div class="instrument-foot"><span>Move the slider to try a new angle.</span><span>Diagram scales with the measured length.</span></div>
+        </div>
+      </div>
+      <div class="foot"><a href="/#observatory">← Visit Experiment 001 / Light & Time</a><a href="https://www.nasa.gov/wp-content/uploads/2024/10/activity-one-making-a-sundial-508-fs-10072024-accreport-review.pdf" target="_blank" rel="noopener noreferrer">Make a sundial with NASA ↗</a></div>
+      <noscript><p class="no-script">Enable JavaScript to move the slider. At 45°, a one-meter stick casts a one-meter shadow.</p></noscript>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const slider = document.querySelector<HTMLInputElement>('#sun-angle');
+  if (slider) {
+    const angleValue = document.querySelector('#angle-value')!;
+    const lengthValue = document.querySelector('#shadow-length')!;
+    const shadow = document.querySelector<SVGPathElement>('#shadow')!;
+    const ray = document.querySelector<SVGPathElement>('#sun-ray')!;
+    const label = document.querySelector<SVGTextElement>('#shadow-label')!;
+    const update = () => {
+      const angle = Number(slider.value);
+      const length = 1 / Math.tan(angle * Math.PI / 180);
+      const end = 390 - length / Math.tan(15 * Math.PI / 180) * 315;
+      angleValue.textContent = `${angle}°`;
+      lengthValue.textContent = `${length.toFixed(2)} m`;
+      shadow.setAttribute('d', `M${end} 212H390`);
+      ray.setAttribute('d', `M${end} 210 390 100`);
+      label.setAttribute('x', String((end + 390) / 2));
+      label.textContent = `${length.toFixed(2)} m SHADOW`;
+    };
+    slider.addEventListener('input', update);
+    update();
+  }
+</script>
+
+<style>
+.observatory{background:#1d382f;color:#f2f1e4;padding:3rem 1.5rem 3.5rem;min-height:70vh}.inner{max-width:1152px;margin:auto}.heading,.foot{display:flex;justify-content:space-between;gap:1rem;align-items:center;font-size:.65rem;letter-spacing:.12em;color:#bac9b3}.heading{padding-bottom:1.4rem;border-bottom:1px solid #476052}.experiment{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center;padding:3rem 0}.explanation h1{font-size:clamp(2.4rem,4.4vw,3.8rem);font-weight:500;line-height:1.08;letter-spacing:-.055em;margin-bottom:1.4rem}.explanation em{font-weight:400;color:#edb17b}.explanation>p:first-of-type{color:#c3ccba;max-width:39ch;font-size:.96rem;margin-bottom:2rem}.explanation label{display:flex;justify-content:space-between;gap:1rem;color:#e5e9dc;font-size:.82rem}.explanation label strong{font-weight:600;color:#edb17b}input[type=range]{width:100%;margin:.8rem 0;accent-color:#edb17b;cursor:pointer}.range-ends{display:flex;justify-content:space-between;font-size:.7rem;color:#bac9b3}.hint,.formula{font-size:.72rem;color:#bac9b3}.hint{margin-top:.9rem}.reading{display:flex;align-items:baseline;gap:1rem;margin:1.8rem 0 .4rem}.reading strong{font-size:clamp(2.4rem,4vw,3.4rem);line-height:1.2;font-weight:400;letter-spacing:-.06em}.reading span{font-size:.8rem;color:#c3ccba}.instrument{border:1px solid #52664f;background:#183228;padding:1.2rem 1.5rem}.instrument-top,.instrument-foot{display:flex;justify-content:space-between;gap:1rem;color:#c3ccba;font-size:.62rem}.instrument-top{letter-spacing:.14em}.instrument-top span:last-child{font-size:1.1rem}.diagram{display:block;width:100%;height:auto}.instrument-foot{border-top:1px solid #476052;padding-top:1rem;flex-wrap:wrap}.foot{border-top:1px solid #476052;padding-top:1.5rem;letter-spacing:0}.foot a{color:#e8c6a2;text-underline-offset:4px}.no-script{margin-top:1rem;font-size:.8rem}
+@media(max-width:700px){.observatory{padding:2.5rem 1.25rem}.experiment{grid-template-columns:1fr;gap:2rem;padding:2.5rem 0}.instrument{max-width:480px;width:100%;margin:auto}.foot{align-items:start;flex-direction:column}.heading{font-size:.56rem}.heading span:last-child{text-align:right}}
+</style>
