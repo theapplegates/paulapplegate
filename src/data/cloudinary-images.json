@@ -682,5 +682,46 @@
         1920
       ]
     }
+  },
+  "paulapplegate-com/images/blog/markus-spiske-iar-afB0QQw-unsplash": {
+    "publicId": "images/blog/markus-spiske-iar-afB0QQw-unsplash",
+    "cloudName": "paulapplegate-com",
+    "width": 5760,
+    "height": 3840,
+    "version": 1796843658,
+    "sizes": "(max-width: 720px) calc(100vw - 3rem), 672px",
+    "widths": {
+      "jxl": [
+        50,
+        557,
+        949,
+        1220,
+        1453,
+        1763,
+        1904,
+        1920
+      ],
+      "avif": [
+        50,
+        517,
+        1051,
+        1649,
+        1916,
+        1920
+      ],
+      "webp": [
+        50,
+        442,
+        734,
+        1110,
+        1283,
+        1449,
+        1633,
+        1809,
+        1906,
+        1916,
+        1920
+      ]
+    }
   }
 }
